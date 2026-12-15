@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DakGTV - AI Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col">
+    <header class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900">
+        <h1 class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">DakGTV</h1>
+        <span class="text-xs text-slate-400">By Daksh</span>
+    </header>
+    
+    <main class="flex-1 p-4 flex flex-col gap-4">
+        <section class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+            <h2 class="text-sm font-semibold mb-2">AI Studio (Hindi / English)</h2>
+            <div id="output" class="text-slate-300 min-h-[100px] mb-4">नमस्ते! मैं DakGTV हूँ। बताइए, आज क्या बनाना है?</div>
+            <div class="flex gap-2">
+                <input id="prompt" type="text" placeholder="Prompt लिखें..." class="flex-1 bg-slate-950 border border-slate-700 rounded-lg p-2 text-sm focus:outline-none focus:border-blue-500">
+                <button onclick="generate()" class="bg-blue-600 px-4 rounded-lg text-sm font-medium hover:bg-blue-500">Generate</button>
+            </div>
+        </section>
+
+        <section class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+            <h3 class="text-sm font-semibold mb-2">Pro Access (₹99/Month)</h3>
+            <p class="text-xs text-slate-400 mb-3">30 मिनट मुफ्त उपयोग के बाद जारी रखने के लिए स्कैन करें:</p>
+            <div class="bg-white p-2 rounded-lg w-fit">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=9024261562@fam" alt="FamApp QR">
+            </div>
+            <p class="text-xs text-slate-500 mt-2">UPI ID: 9024261562@fam</p>
+        </section>
+    </main>
+
+    <script>
+        function generate() {
+            const prompt = document.getElementById('prompt').value;
+            if(prompt) {
+                document.getElementById('output').innerText = "Processing: " + prompt;
+            }
+        }
+    </script>
+</body>
+</html>
