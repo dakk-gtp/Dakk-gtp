@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DakGTV - Studio Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex flex-col">
+    <header class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900 sticky top-0 z-50">
+        <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></span>
+            <h1 class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">DakGTV Studio</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-xs text-slate-400">Powered by Gemini</span>
+            <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">Developer: Daksh</span>
+        </div>
+    </header>
+
+    <main class="flex-1 p-4 md:p-6 flex flex-col gap-6 max-w-5xl mx-auto w-full">
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-4 md:p-6 shadow-xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-sm font-semibold text-slate-200">AI Workspace (Hindi / English)</h2>
+                <div class="flex gap-2">
+                    <input id="api_key_input" type="password" placeholder="API Key Paste करें..." class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1 text-xs focus:ring-1 focus:ring-blue-500 outline-none w-48">
+                </div>
+            </div>
+
+            <div id="canvas" class="bg-slate-950 rounded-xl border border-slate-900 p-6 min-h-[250px] flex items-center justify-center text-slate-500 text-sm mb-4">
+                <p id="output_text">नमस्ते! मैं DakGTV हूँ। अपना प्रॉम्प्ट नीचे लिखें और Studio का जादू देखें।</p>
+            </div>
+
+            <div class="flex gap-2">
+                <input id="prompt" type="text" placeholder="बताइए, आज क्या बनाना है? (Photo, Video, या Code)..." class="flex-1 bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm focus:outline-none focus:border-blue-500 transition-colors">
+                <button onclick="generateAI()" class="bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-lg text-sm font-medium transition-all shadow-lg shadow-blue-500/20 flex items-center gap-2">
+                    <span>Generate</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-1 text-center md:text-left">
+                <h3 class="text-lg font-bold text-white">Pro Studio Access</h3>
+                <p class="text-sm text-slate-400">30 मिनट के फ्री उपयोग के बाद अनलिमिटेड एक्सेस के लिए सब्सक्राइब करें</p>
+                <div class="flex items-center justify-center md:justify-start gap-2 pt-1">
+                    <span class="text-xl font-bold text-blue-400">₹99</span>
+                    <span class="text-xs text-slate-500">/ महीना</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+                <div class="bg-white p-2 rounded-xl">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=9024261562@fam" alt="FamApp QR" class="w-28 h-28">
+                </div>
+                <span class="text-xs font-mono text-slate-400">UPI: 9024261562@fam</span>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        async function generateAI() {
+            const promptInput = document.getElementById('prompt');
+            const outputText = document.getElementById('output_text');
+            const apiKeyInput = document.getElementById('api_key_input');
+            
+            const prompt = promptInput.value;
+            const apiKey = apiKeyInput.value || "YOUR_GEMINI_API_KEY";
+
+            if (!prompt) return;
+
+            if (apiKey === "YOUR_GEMINI_API_KEY") {
+                outputText.innerText = "कृपया ऊपर दिए गए बॉक्स में अपनी Gemini API Key डालें, या कोड में सही Key सेट करें।";
+                return;
+            }
+
+            outputText.innerText = "Studio प्रोसेसिंग कर रहा है...";
+            
+            const URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.candidates && data.candidates[0].content.parts[0].text) {
+                    outputText.innerText = data.candidates[0].content.parts[0].text;
+                } else {
+                    outputText.innerText = "रिस्पॉन्स जनरेट नहीं हो सका। कृपया API Key और प्रॉम्प्ट जांचें।";
+                }
+            } catch (error) {
+                outputText.innerText = "नेटवर्क एरर। कृपया बाद में प्रयास करें।";
+            }
+        }
+    </script>
+</body>
+</html>
