@@ -11,11 +11,10 @@ export default async function handler(req, res) {
       typeof message !== "string" ||
       !message.trim() ||
       message.length > 12000
-    ) {
-      return res.status(400).json( 
-        error: "Enter a message (maximum 12,000 characters)."
-      });
-    }
+    ) { 
+      return res.status(400).json({
+  error: "Enter a message (maximum 12,000 characters)."
+});
 
     const apiKey = process.env.GEMINI_API_KEY;
 
